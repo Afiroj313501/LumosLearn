@@ -6,7 +6,6 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--accent-violet);
   margin: 0 0 6px;
 }
@@ -40,7 +39,7 @@
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out);
 }
 .dtab.active {
   background: var(--accent-lumen);
@@ -77,9 +76,8 @@
 
 .course-category {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--accent-lumen);
 }
 
@@ -123,12 +121,14 @@
 
 .progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent-lumen), var(--accent-violet));
+  background: var(--accent-lumen);
   border-radius: 4px;
-  transition: width 0.3s;
+  transition: width 0.35s var(--ease-out);
 }
 
 .progress-label {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: var(--text-muted);
 }
@@ -142,25 +142,24 @@
 .ai-reason {
   font-size: 12px;
   color: var(--accent-violet);
-  font-style: italic;
   margin: 6px 0 0;
 }
 
 .btn-ai-generate {
-  background: linear-gradient(135deg, rgba(140,124,240,0.18), rgba(242,184,75,0.18));
-  border: 1px solid rgba(140,124,240,0.35);
+  background: var(--surface-1);
+  border: 1px solid var(--border-color-strong);
   color: var(--text-primary);
   font-family: var(--font-ui);
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 9px 15px;
-  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
 }
 .btn-ai-generate:hover {
   border-color: var(--accent-violet);
-  background: linear-gradient(135deg, rgba(140,124,240,0.28), rgba(242,184,75,0.28));
+  background: rgba(140, 124, 240, 0.12);
 }
 .btn-ai-generate:disabled {
   opacity: 0.6;
@@ -203,7 +202,7 @@
 }
 
 html[data-theme="light"] .dtab.active {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
+  background: var(--accent-lumen);
   color: #ffffff;
 }
 
