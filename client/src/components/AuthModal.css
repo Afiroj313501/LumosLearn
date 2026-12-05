@@ -19,11 +19,11 @@
   position: relative;
   width: min(420px, 90vw);
   background: var(--bg-panel);
-  border: 1px solid rgba(242, 184, 75, 0.15);
-  border-radius: 20px;
-  padding: 40px 36px 36px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.02);
-  animation: riseIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid var(--border-color-strong);
+  border-radius: 16px;
+  padding: 36px 32px 32px;
+  box-shadow: 0 24px 64px var(--shadow-color);
+  animation: riseIn 0.28s var(--ease-out);
 }
 
 @keyframes riseIn {
@@ -56,16 +56,16 @@
 
 .tab {
   flex: 1;
-  padding: 9px 0;
+  padding: 8px 0;
   background: none;
   border: none;
-  border-radius: 7px;
+  border-radius: 6px;
   color: var(--text-muted);
   font-family: var(--font-ui);
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
 }
 .tab.active {
   background: var(--accent-lumen);
@@ -144,13 +144,13 @@
   padding: 10px 0;
   background: var(--surface-1);
   border: 1px solid var(--border-color);
-  border-radius: 9px;
+  border-radius: 8px;
   color: var(--text-muted);
   font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
 }
 .role-btn.active {
   border-color: var(--accent-violet);
@@ -160,20 +160,22 @@
 
 .modal-submit {
   margin-top: 8px;
-  padding: 14px 0;
-  background: linear-gradient(135deg, var(--accent-lumen), #e0942f);
+  padding: 12px 0;
+  background: var(--accent-lumen);
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   color: #1a1305;
   font-family: var(--font-ui);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 14.5px;
+  font-weight: 600;
   cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.2s;
+  transition: opacity 0.16s var(--ease-out), transform 0.16s var(--ease-out);
 }
 .modal-submit:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(242, 184, 75, 0.25);
+  opacity: 0.92;
+}
+.modal-submit:active {
+  transform: scale(0.98);
 }
 .modal-submit:disabled {
   opacity: 0.6;

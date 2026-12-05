@@ -102,12 +102,12 @@ body {
   height: 36px;
   background: var(--surface-1);
   border: 1px solid var(--border-color-strong);
-  border-radius: 50%;
+  border-radius: 8px;
+  color: var(--text-primary);
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
-  font-size: 16px;
+  transition: background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
 }
-.theme-toggle-btn:hover { background: var(--surface-2); transform: scale(1.05); }
+.theme-toggle-btn:hover { background: var(--surface-2); }
 
 .btn-ghost {
   background: none;
