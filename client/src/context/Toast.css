@@ -16,7 +16,7 @@
   border: 1px solid var(--border-color-strong);
   border-radius: 10px;
   padding: 13px 18px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-ui);
   font-size: 13.5px;
   color: var(--text-primary);
   box-shadow: 0 10px 30px var(--shadow-color);

@@ -761,7 +761,7 @@ const CourseDetail = () => {
               const mySub = mySubmissions[a.id];
               return (
                 <div className="lesson-item-detail" key={a.id} style={{ padding: '18px 20px' }}>
-                  <h3 style={{ fontFamily: 'Fraunces, serif', fontSize: '16px', margin: '0 0 8px', color: 'var(--text-primary)' }}>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '16px', margin: '0 0 8px', color: 'var(--text-primary)' }}>
                     {a.title}
                   </h3>
                   <p className="lesson-text">{a.description}</p>

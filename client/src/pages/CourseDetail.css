@@ -6,7 +6,7 @@
   min-height: 100vh;
   background: var(--bg-void);
   color: var(--text-primary);
-  font-family: var(--font-ui, 'Sora', sans-serif);
+  font-family: var(--font-ui);
 }
 
 .course-detail-content {
@@ -29,7 +29,7 @@
   background: var(--surface-1);
   border: 1px solid var(--border-color);
   color: var(--text-muted);
-  font-family: var(--font-ui, 'Sora', sans-serif);
+  font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -68,7 +68,7 @@ html[data-theme="light"] .course-category {
 }
 
 .course-detail-title {
-  font-family: var(--font-content, Georgia, serif);
+  font-family: var(--font-content);
   font-size: clamp(28px, 3.5vw, 38px);
   font-weight: 700;
   line-height: 1.25;
@@ -111,7 +111,7 @@ html[data-theme="light"] .course-category {
   border: 1px solid var(--border-color-strong);
   border-radius: 10px;
   padding: 11px 16px;
-  font-family: var(--font-ui, 'Sora', sans-serif);
+  font-family: var(--font-ui);
   font-size: 13.5px;
   color: var(--text-primary);
   outline: none;
@@ -254,7 +254,7 @@ html[data-theme="light"] .progress-label {
 
 /* Section Headings */
 .lessons-heading {
-  font-family: var(--font-content, Georgia, serif);
+  font-family: var(--font-content);
   font-size: 24px;
   font-weight: 700;
   color: var(--text-primary);
@@ -308,7 +308,7 @@ html[data-theme="light"] .progress-label {
 }
 
 .lesson-num {
-  font-family: var(--font-display, 'Fraunces', serif);
+  font-family: var(--font-display);
   color: var(--accent-lumen);
   font-size: 18px;
   font-weight: 700;
@@ -320,7 +320,7 @@ html[data-theme="light"] .progress-label {
 }
 
 .lesson-header-title-box h3 {
-  font-family: var(--font-content, Georgia, serif);
+  font-family: var(--font-content);
   font-size: 16.5px;
   font-weight: 600;
   margin: 0;
@@ -408,7 +408,7 @@ html[data-theme="light"] .lesson-quiz-tag {
   background: linear-gradient(135deg, rgba(140,124,240,0.18), rgba(242,184,75,0.18));
   border: 1px solid rgba(140,124,240,0.35);
   color: var(--text-primary);
-  font-family: var(--font-ui, 'Sora', sans-serif);
+  font-family: var(--font-ui);
   font-size: 12.5px;
   font-weight: 600;
   padding: 9px 16px;
@@ -496,7 +496,7 @@ html[data-theme="light"] .lesson-quiz-tag {
   background: transparent;
   border: 1px solid var(--border-color-strong);
   color: var(--text-primary);
-  font-family: var(--font-ui, 'Sora', sans-serif);
+  font-family: var(--font-ui);
   font-size: 12.5px;
   font-weight: 600;
   padding: 8px 16px;
@@ -523,7 +523,7 @@ html[data-theme="light"] .lesson-quiz-tag {
 }
 
 .quiz-panel-title {
-  font-family: var(--font-content, Georgia, serif);
+  font-family: var(--font-content);
   font-size: 16px;
   font-weight: 600;
   color: var(--accent-violet);
@@ -583,7 +583,7 @@ html[data-theme="light"] .lesson-quiz-tag {
   border: 1px solid var(--border-color-strong);
   border-radius: 8px;
   padding: 10px 14px;
-  font-family: var(--font-ui, 'Sora', sans-serif);
+  font-family: var(--font-ui);
   font-size: 13.5px;
   color: var(--text-primary);
   outline: none;
@@ -657,7 +657,7 @@ html[data-theme="light"] .lesson-quiz-tag {
   background: transparent;
   border: 1px solid var(--border-color-strong);
   color: var(--text-primary);
-  font-family: var(--font-ui, 'Sora', sans-serif);
+  font-family: var(--font-ui);
   font-size: 12.5px;
   font-weight: 600;
   padding: 6px 12px;
@@ -718,7 +718,7 @@ html[data-theme="light"] .lesson-quiz-tag {
 }
 
 .composer-header h4 {
-  font-family: var(--font-content, Georgia, serif);
+  font-family: var(--font-content);
   font-size: 16px;
   font-weight: 700;
   margin: 0;
@@ -780,7 +780,7 @@ html[data-theme="light"] .rating-num-label {
   border: 1px solid var(--border-color-strong);
   border-radius: 10px;
   padding: 12px 14px;
-  font-family: var(--font-ui, 'Sora', sans-serif);
+  font-family: var(--font-ui);
   font-size: 13.5px;
   color: var(--text-primary);
   outline: none;

@@ -1,7 +1,9 @@
 :root {
-  --font-display: 'Fraunces', serif;
-  --font-content: 'Source Serif 4', Georgia, serif;
-  --font-ui: 'Sora', sans-serif;
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-content: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html[data-theme="dark"],
@@ -35,14 +37,17 @@ html[data-theme="light"] {
 
 body {
   background: var(--bg-void);
-  transition: background 0.25s ease, color 0.25s ease;
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out);
 }
 
 .page-shell {
   min-height: 100vh;
   background: var(--bg-void);
   color: var(--text-primary);
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-ui);
 }
 
 .page-content {
@@ -66,9 +71,9 @@ body {
 }
 
 .top-bar .brand {
-  font-family: 'Fraunces', serif;
+  font-family: var(--font-display);
   font-size: 21px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
   text-decoration: none;
 }
@@ -108,12 +113,12 @@ body {
   background: none;
   border: none;
   color: var(--text-primary);
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-ui);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   padding: 9px 16px;
   border-radius: 8px;
-  transition: background 0.2s;
+  transition: background 0.18s var(--ease-out);
 }
 .btn-ghost:hover { background: var(--surface-1); }

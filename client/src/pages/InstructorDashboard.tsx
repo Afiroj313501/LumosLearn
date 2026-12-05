@@ -132,7 +132,7 @@ const InstructorDashboard = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '4px' }}>
               {outlineResult.map((mod, idx) => (
                 <div className="quiz-question-block" key={idx}>
-                  <p style={{ fontFamily: 'Fraunces, serif', fontSize: '15px', margin: '0 0 6px', color: 'var(--text-primary)' }}>
+                  <p style={{ fontFamily: 'var(--font-display)', fontSize: '15px', margin: '0 0 6px', color: 'var(--text-primary)' }}>
                     {idx + 1}. {mod.title}
                   </p>
                   <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '0 0 10px' }}>

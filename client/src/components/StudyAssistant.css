@@ -5,7 +5,7 @@
   background: var(--accent-lumen);
   color: #1a1305;
   border: none;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-ui);
   font-weight: 700;
   font-size: 14px;
   padding: 13px 22px;
@@ -36,7 +36,7 @@
 .assistant-header {
   padding: 16px 18px;
   border-bottom: 1px solid rgba(255,255,255,0.08);
-  font-family: 'Fraunces', serif;
+  font-family: var(--font-display);
   font-size: 15px;
   color: var(--text-primary);
   background: linear-gradient(135deg, rgba(140,124,240,0.1), rgba(242,184,75,0.1));
@@ -94,7 +94,7 @@
   border: 1px solid rgba(255,255,255,0.09);
   border-radius: 8px;
   padding: 9px 12px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-ui);
   font-size: 13px;
   color: var(--text-primary);
   outline: none;
@@ -105,7 +105,7 @@
   background: var(--accent-lumen);
   color: #1a1305;
   border: none;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-ui);
   font-weight: 700;
   font-size: 13px;
   padding: 0 16px;

@@ -51,7 +51,7 @@
 
 .notif-dropdown-header {
   padding: 14px 16px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-ui);
   font-weight: 700;
   font-size: 13px;
   color: var(--text-primary);
