@@ -31,6 +31,48 @@ const getEmbedUrl = (url: string) => {
   return null;
 };
 
+const formatLessonBlocks = (raw: string) => {
+  const lines = raw.replace(/\r\n/g, '\n').split('\n');
+  const blocks: Array<{ type: 'paragraph' | 'list-item'; text: string }> = [];
+  const listStartRe = /^\s*(?:\d+[.)]|[-•*])\s+/;
+  const endsSentenceRe = /[.!?:;]\s*$/;
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      // Blank line forces next line to start a new block
+      blocks.push({ type: 'paragraph', text: '' });
+      continue;
+    }
+
+    const isList = listStartRe.test(line);
+    const prev = blocks[blocks.length - 1];
+
+    if (isList) {
+      blocks.push({ type: 'list-item', text: line });
+      continue;
+    }
+
+    if (!prev || prev.text === '') {
+      if (prev && prev.text === '') blocks.pop();
+      blocks.push({ type: 'paragraph', text: line });
+      continue;
+    }
+
+    const prevEndsSentence = endsSentenceRe.test(prev.text);
+    const startsLower = /^[a-z0-9(\["'“‘]/.test(line);
+    const prevEndsConnector = /(?:,|\b(?:and|or|to|of|in|for|with|the|a|an|that|which|is|are|was|were|by|from|as|on|at))\s*$/i.test(prev.text);
+
+    if (!prevEndsSentence && (startsLower || prevEndsConnector)) {
+      prev.text = `${prev.text} ${line}`;
+    } else {
+      blocks.push({ type: 'paragraph', text: line });
+    }
+  }
+
+  return blocks.filter((b) => b.text.length > 0);
+};
+
 const CourseDetail = () => {
   const { courseId } = useParams<{ courseId: string }>();
   const navigate = useNavigate();
@@ -534,7 +576,16 @@ const CourseDetail = () => {
                 {isOpen && canView && (
                   <div className="lesson-content-panel">
                     <div className="lesson-text-wrap">
-                      <p className="lesson-text">{l.content}</p>
+                      <div className="lesson-formatted">
+                        {formatLessonBlocks(l.content).map((block, idx) => (
+                          <p
+                            key={idx}
+                            className={block.type === 'list-item' ? 'lesson-block lesson-list-item' : 'lesson-block'}
+                          >
+                            {block.text}
+                          </p>
+                        ))}
+                      </div>
                     </div>
 
                     <div className="lesson-actions-strip">
@@ -543,7 +594,7 @@ const CourseDetail = () => {
                         onClick={() => handleSummarize(l.id)}
                         disabled={summarizingId === l.id}
                       >
-                        {summarizingId === l.id ? 'Summarizing...' : summaries[l.id] ? '✨ Regenerate summary' : '✨ Summarize with AI'}
+                        {summarizingId === l.id ? 'Summarizing...' : summaries[l.id] ? 'Regenerate summary' : 'Summarize with AI'}
                       </button>
 
                       {l.fileUrl && (
