@@ -468,7 +468,7 @@ const CourseDetail = () => {
                     disabled={downloadingCert}
                     className="btn-solid btn-cert-download"
                   >
-                    {downloadingCert ? 'Downloading...' : '🎓 Download Official Certificate'}
+                    {downloadingCert ? 'Downloading...' : 'Download Official Certificate'}
                   </button>
                 ) : course.lessonsFinalized ? (
                   <>
@@ -478,7 +478,7 @@ const CourseDetail = () => {
                       onClick={handleGetCertificate}
                       disabled={issuingCert}
                     >
-                      {issuingCert ? 'Issuing...' : '🎓 Claim Your Certificate'}
+                      {issuingCert ? 'Issuing...' : 'Claim Your Certificate'}
                     </button>
                   </>
                 ) : (

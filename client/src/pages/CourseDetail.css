@@ -35,7 +35,7 @@
   cursor: pointer;
   padding: 8px 16px;
   border-radius: 8px;
-  transition: all 0.2s ease;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out);
 }
 
 .btn-back:hover {
@@ -52,9 +52,8 @@
 .course-category {
   display: inline-block;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--accent-violet);
   background: rgba(140, 124, 240, 0.12);
   padding: 4px 10px;
@@ -70,7 +69,7 @@ html[data-theme="light"] .course-category {
 .course-detail-title {
   font-family: var(--font-content);
   font-size: clamp(28px, 3.5vw, 38px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
   margin: 0 0 10px;
   color: var(--text-primary);
@@ -132,7 +131,7 @@ html[data-theme="light"] .course-category {
   align-items: center;
   gap: 6px;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: #27c93f;
   background: rgba(39, 201, 63, 0.1);
   border: 1px solid rgba(39, 201, 63, 0.25);
@@ -160,15 +159,16 @@ html[data-theme="light"] .course-category {
 
 .progress-title {
   font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-weight: 600;
   letter-spacing: 0.05em;
   color: var(--text-muted);
 }
 
 .progress-label {
-  font-size: 14px;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--accent-lumen);
 }
 
@@ -187,9 +187,9 @@ html[data-theme="light"] .progress-label {
 
 .progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent-lumen), var(--accent-violet));
+  background: var(--accent-lumen);
   border-radius: 8px;
-  transition: width 0.4s ease;
+  transition: width 0.35s var(--ease-out);
 }
 
 .certificate-action-row {
@@ -208,7 +208,7 @@ html[data-theme="light"] .progress-label {
   gap: 8px;
   padding: 11px 22px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .cert-pending-notice {
@@ -228,8 +228,7 @@ html[data-theme="light"] .progress-label {
 
 .announcement-title {
   font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--accent-violet);
   margin: 0 0 12px;
@@ -256,7 +255,7 @@ html[data-theme="light"] .progress-label {
 .lessons-heading {
   font-family: var(--font-content);
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   margin: 0 0 18px;
   display: flex;
@@ -311,7 +310,7 @@ html[data-theme="light"] .progress-label {
   font-family: var(--font-display);
   color: var(--accent-lumen);
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   min-width: 28px;
 }
 
@@ -336,7 +335,7 @@ html[data-theme="light"] .progress-label {
 
 .lesson-done-tag {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   color: #27c93f;
   background: rgba(39, 201, 63, 0.12);
   padding: 3px 9px;
@@ -346,7 +345,7 @@ html[data-theme="light"] .progress-label {
 
 .lesson-quiz-tag {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent-violet);
   background: rgba(140, 124, 240, 0.12);
   padding: 3px 9px;
@@ -405,21 +404,21 @@ html[data-theme="light"] .lesson-quiz-tag {
 }
 
 .btn-ai-generate {
-  background: linear-gradient(135deg, rgba(140,124,240,0.18), rgba(242,184,75,0.18));
-  border: 1px solid rgba(140,124,240,0.35);
+  background: var(--surface-1);
+  border: 1px solid var(--border-color-strong);
   color: var(--text-primary);
   font-family: var(--font-ui);
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 9px 16px;
-  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
 }
 
 .btn-ai-generate:hover {
   border-color: var(--accent-violet);
-  background: linear-gradient(135deg, rgba(140,124,240,0.28), rgba(242,184,75,0.28));
+  background: rgba(140, 124, 240, 0.12);
 }
 
 .btn-ai-generate:disabled {
@@ -436,9 +435,8 @@ html[data-theme="light"] .lesson-quiz-tag {
 
 .ai-summary-label {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--accent-violet);
   margin: 0 0 8px;
 }
@@ -481,7 +479,7 @@ html[data-theme="light"] .lesson-quiz-tag {
   padding: 8px 14px;
   border-radius: 8px;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out);
 }
 
 .video-link:hover,
@@ -502,7 +500,7 @@ html[data-theme="light"] .lesson-quiz-tag {
   padding: 8px 16px;
   border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out);
 }
 
 .btn-complete:hover {
@@ -663,7 +661,7 @@ html[data-theme="light"] .lesson-quiz-tag {
   padding: 6px 12px;
   border-radius: 7px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out);
 }
 
 .btn-outline-small:hover {
@@ -720,7 +718,7 @@ html[data-theme="light"] .lesson-quiz-tag {
 .composer-header h4 {
   font-family: var(--font-content);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0;
   color: var(--text-primary);
 }
@@ -765,7 +763,7 @@ html[data-theme="light"] .star-choice.active {
 
 .rating-num-label {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent-lumen);
 }
 
@@ -831,8 +829,7 @@ html[data-theme="light"] .my-review-card {
 
 .your-review-pill {
   font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--accent-lumen);
   background: rgba(242, 184, 75, 0.15);
