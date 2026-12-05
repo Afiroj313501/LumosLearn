@@ -146,32 +146,7 @@ const Landing = () => {
 
   return (
     <div className="landing-root">
-      {/* Ambient background glows */}
-      <div className="glow-orb orb-gold" />
-      <div className="glow-orb orb-violet" />
-      <div className="glow-orb orb-cyan" />
-
-      {/* Constellation celestial grid */}
-      <svg className="constellation-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
-        <line x1={180} y1={120} x2={440} y2={90} />
-        <line x1={440} y1={90} x2={720} y2={180} />
-        <line x1={720} y1={180} x2={1080} y2={110} />
-        <line x1={1080} y1={110} x2={1320} y2={240} />
-        <line x1={440} y1={90} x2={560} y2={320} />
-        <line x1={720} y1={180} x2={860} y2={390} />
-        <line x1={860} y1={390} x2={1180} y2={420} />
-
-        <circle cx={180} cy={120} r={3.5} className="star-pulse-1" />
-        <circle cx={440} cy={90} r={4.5} className="star-pulse-2" />
-        <circle cx={720} cy={180} r={3.5} className="star-pulse-3" />
-        <circle cx={1080} cy={110} r={4.5} className="star-pulse-1" />
-        <circle cx={1320} cy={240} r={3.5} className="star-pulse-2" />
-        <circle cx={560} cy={320} r={3} className="star-pulse-3" />
-        <circle cx={860} cy={390} r={4} className="star-pulse-1" />
-        <circle cx={1180} cy={420} r={3.5} className="star-pulse-2" />
-      </svg>
-
-      {/* Sticky frosted navigation bar */}
+      {/* Sticky navigation bar */}
       <header className={`landing-nav ${scrolled ? 'nav-scrolled' : ''}`}>
         <div className="nav-container">
           <a href="#" className="nav-brand">
@@ -416,7 +391,11 @@ const Landing = () => {
 
                 <div className="chat-bubble ai-bubble">
                   <div className="ai-author-row">
-                    <span className="ai-avatar">✨</span>
+                    <span className="ai-avatar" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                      </svg>
+                    </span>
                     <span className="ai-name">Lumen Study Assistant</span>
                     <span className="citation-tag">
                       Source: {TUTOR_PROMPTS[selectedPromptIdx].source}
@@ -504,7 +483,7 @@ const Landing = () => {
                     <div className="quiz-feedback-box">
                       <div className="feedback-text">
                         {quizSelectedOption === 0 ? (
-                          <span className="success-text">🎉 Spot on! The maximum derivative of Sigmoid is 0.25. Multiplying numbers &lt; 1 across deep networks diminishes the gradient to near zero.</span>
+                          <span className="success-text">Correct — the maximum derivative of Sigmoid is 0.25. Multiplying numbers &lt; 1 across deep networks diminishes the gradient to near zero.</span>
                         ) : (
                           <span className="error-text">Option A is the correct answer. The derivative of σ(x) has a maximum value of 0.25.</span>
                         )}
@@ -686,13 +665,13 @@ const Landing = () => {
               className={`role-toggle-tab ${activeRoleTab === 'students' ? 'active' : ''}`}
               onClick={() => setActiveRoleTab('students')}
             >
-              🎓 For Ambitious Students
+              For Students
             </button>
             <button
               className={`role-toggle-tab ${activeRoleTab === 'instructors' ? 'active' : ''}`}
               onClick={() => setActiveRoleTab('instructors')}
             >
-              🧑‍🏫 For Visionary Instructors
+              For Instructors
             </button>
           </div>
 
@@ -810,11 +789,11 @@ const Landing = () => {
                   </div>
                   <div className="mock-list">
                     <div className="mock-item action-ready">
-                      <span>⚡ 4 New Assignment Submissions Ready for Review</span>
+                      <span>4 new assignment submissions ready for review</span>
                       <button className="btn-tiny">Grade</button>
                     </div>
                     <div className="mock-item action-ready">
-                      <span>📊 Export Gradebook (CSV)</span>
+                      <span>Export gradebook (CSV)</span>
                       <button className="btn-tiny">Download</button>
                     </div>
                   </div>
@@ -1041,7 +1020,7 @@ const Landing = () => {
           <p>© {new Date().getFullYear()} LumenLearner. Built with precision for deep learning.</p>
           <div className="footer-bottom-actions">
             <button className="theme-toggle-inline" onClick={toggleTheme}>
-              {theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode'}
+              {theme === 'dark' ? 'Light mode' : 'Dark mode'}
             </button>
           </div>
         </div>

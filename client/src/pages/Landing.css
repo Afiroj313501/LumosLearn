@@ -20,86 +20,7 @@
 }
 
 /* ==========================================================================
-   Ambient Glow Orbs & Constellation
-   ========================================================================== */
-.glow-orb {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  filter: blur(100px);
-}
-
-.orb-gold {
-  width: 600px;
-  height: 600px;
-  top: -180px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(242, 184, 75, 0.28), transparent 70%);
-  animation: orbBreathe 8s ease-in-out infinite alternate;
-}
-
-.orb-violet {
-  width: 520px;
-  height: 520px;
-  top: 400px;
-  right: -120px;
-  background: radial-gradient(circle, rgba(140, 124, 240, 0.22), transparent 70%);
-  animation: orbFloat 11s ease-in-out infinite alternate;
-}
-
-.orb-cyan {
-  width: 480px;
-  height: 480px;
-  top: 1300px;
-  left: -140px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 70%);
-  animation: orbBreathe 10s ease-in-out infinite 2s alternate;
-}
-
-@keyframes orbBreathe {
-  0% { transform: translateX(-50%) scale(0.95); opacity: 0.6; }
-  100% { transform: translateX(-50%) scale(1.08); opacity: 0.95; }
-}
-
-@keyframes orbFloat {
-  0% { transform: translateY(0) scale(0.95); opacity: 0.5; }
-  100% { transform: translateY(40px) scale(1.1); opacity: 0.9; }
-}
-
-.constellation-svg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 900px;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.45;
-}
-
-.constellation-svg line {
-  stroke: rgba(242, 184, 75, 0.22);
-  stroke-width: 1;
-  stroke-dasharray: 4 2;
-}
-
-.constellation-svg circle {
-  fill: var(--accent-lumen);
-}
-
-.star-pulse-1 { animation: starTwinkle 2.5s ease-in-out infinite; }
-.star-pulse-2 { animation: starTwinkle 3.5s ease-in-out infinite 1s; }
-.star-pulse-3 { animation: starTwinkle 4s ease-in-out infinite 2s; }
-
-@keyframes starTwinkle {
-  0%, 100% { opacity: 0.35; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.3); }
-}
-
-/* ==========================================================================
-   Navigation Bar (Sticky Glassmorphic)
+   Navigation Bar (Sticky)
    ========================================================================== */
 .landing-nav {
   position: sticky;
@@ -110,7 +31,7 @@
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
-  transition: all 0.3s ease;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
 }
 
 html[data-theme="light"] .landing-nav {
@@ -157,7 +78,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
 .brand-text {
   font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -208,7 +129,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
   border-radius: 50%;
   color: var(--text-primary);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
   flex-shrink: 0;
   margin: 0 !important;
   padding: 0 !important;
@@ -263,7 +184,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
   background: var(--accent-lumen);
   color: #1a1305;
   border: 1px solid var(--accent-lumen);
-  font-weight: 700;
+  font-weight: 600;
   transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
 
@@ -299,7 +220,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
   color: #1a1305;
   border: 1px solid var(--accent-lumen);
   font-family: var(--font-ui);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14px;
   padding: 10px 20px;
   border-radius: 10px;
@@ -367,7 +288,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
   align-self: center;
   vertical-align: middle;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
 }
 
 .btn-outline:hover {
@@ -437,8 +358,8 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
 
 .hero-heading {
   font-family: var(--font-display);
-  font-size: clamp(44px, 6.5vw, 76px);
-  font-weight: 700;
+  font-size: clamp(44px, 6.2vw, 72px);
+  font-weight: 500;
   line-height: 1.06;
   letter-spacing: -0.025em;
   margin: 0 0 24px;
@@ -446,13 +367,9 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
 }
 
 .text-shimmer {
-  font-style: italic;
-  font-weight: 600;
-  background: linear-gradient(135deg, #f2b84b 10%, #ffe299 50%, #f2b84b 90%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-weight: 500;
+  color: var(--accent-lumen);
   display: inline-block;
-  filter: drop-shadow(0 2px 14px rgba(242, 184, 75, 0.3));
 }
 
 .hero-description {
@@ -486,7 +403,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
   padding: 0 28px !important;
   font-family: var(--font-ui);
   font-size: 15px !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   line-height: 1 !important;
   border-radius: 12px !important;
   cursor: pointer;
@@ -552,7 +469,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
 .metric-val {
   font-family: var(--font-display);
   font-size: 26px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent-lumen);
   line-height: 1.1;
   margin-bottom: 4px;
@@ -594,7 +511,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
 .section-eyebrow {
   display: inline-block;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-violet);
@@ -604,7 +521,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
 .section-title {
   font-family: var(--font-display);
   font-size: clamp(30px, 4vw, 44px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.02em;
   margin: 0 0 16px;
@@ -665,7 +582,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
 
 .window-badge {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--accent-lumen);
@@ -695,7 +612,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s ease;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
 }
 
 .demo-tab-btn:hover {
@@ -735,7 +652,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
 .tutor-context-header .course-chip {
   display: inline-block;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent-violet);
   background: rgba(140, 124, 240, 0.15);
   padding: 2px 8px;
@@ -757,7 +674,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
 
 .prompt-selector-label {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
@@ -783,7 +700,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
   font-family: var(--font-ui);
   font-size: 12.5px;
   line-height: 1.45;
-  transition: all 0.2s ease;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
 }
 
 .prompt-pill-btn:hover {
@@ -797,7 +714,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
 }
 
 .pill-index {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent-lumen);
 }
 
@@ -837,7 +754,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
 
 .bubble-author {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-muted);
@@ -859,7 +776,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
 }
 
 .ai-name {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 13.5px;
   color: var(--accent-lumen);
 }
@@ -938,14 +855,14 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
 
 .q-number {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .q-marks {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent-lumen);
 }
 
@@ -977,7 +894,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
   font-size: 13.5px;
   text-align: left;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
 }
 
 .quiz-option-btn:hover {
@@ -1003,7 +920,7 @@ html[data-theme="light"] .landing-nav.nav-scrolled {
 .opt-badge {
   margin-left: auto;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   color: #27c93f;
 }
 
@@ -1069,7 +986,7 @@ html[data-theme="light"] .cert-preview-card {
   left: 50%;
   transform: translate(-50%, -50%) rotate(-15deg);
   font-size: 110px;
-  font-weight: 900;
+  font-weight: 600;
   color: rgba(242, 184, 75, 0.04);
   letter-spacing: 0.2em;
   pointer-events: none;
@@ -1083,7 +1000,7 @@ html[data-theme="light"] .cert-preview-card {
   display: block;
   font-family: var(--font-display);
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent-lumen);
   margin-bottom: 4px;
 }
@@ -1104,7 +1021,7 @@ html[data-theme="light"] .cert-preview-card {
 .cert-student-name {
   font-family: var(--font-display);
   font-size: 32px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   margin: 0 0 12px;
 }
@@ -1167,7 +1084,7 @@ html[data-theme="light"] .cert-preview-card {
   border: 1px solid var(--border-color);
   border-radius: 18px;
   padding: 32px 28px;
-  transition: all 0.3s ease;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
   display: flex;
   flex-direction: column;
 }
@@ -1194,7 +1111,7 @@ html[data-theme="light"] .cert-preview-card {
 
 .feature-kicker {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent-violet);
@@ -1247,9 +1164,9 @@ html[data-theme="light"] .cert-preview-card {
   color: var(--text-muted);
   font-family: var(--font-ui);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
 }
 
 .role-toggle-tab:hover {
@@ -1274,7 +1191,7 @@ html[data-theme="light"] .cert-preview-card {
 .role-info h3 {
   font-family: var(--font-display);
   font-size: 28px;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 16px;
   color: var(--text-primary);
 }
@@ -1309,7 +1226,7 @@ html[data-theme="light"] .cert-preview-card {
 
 .check-bullet {
   color: #27c93f;
-  font-weight: 900;
+  font-weight: 600;
   font-size: 15px;
 }
 
@@ -1330,7 +1247,7 @@ html[data-theme="light"] .cert-preview-card {
 
 .badge-pill {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   color: var(--accent-violet);
   background: rgba(140, 124, 240, 0.12);
@@ -1339,8 +1256,10 @@ html[data-theme="light"] .cert-preview-card {
 }
 
 .badge-pct {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--accent-lumen);
 }
 
@@ -1355,7 +1274,7 @@ html[data-theme="light"] .cert-preview-card {
 
 .mock-progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent-violet), var(--accent-lumen));
+  background: var(--accent-lumen);
   border-radius: 4px;
 }
 
@@ -1396,7 +1315,7 @@ html[data-theme="light"] .cert-preview-card {
 
 .item-tag.current {
   color: var(--accent-lumen);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .mock-analytics-stat-row {
@@ -1416,7 +1335,7 @@ html[data-theme="light"] .cert-preview-card {
 .stat-mini-val {
   font-family: var(--font-display);
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent-lumen);
 }
 
@@ -1441,7 +1360,7 @@ html[data-theme="light"] .cert-preview-card {
   padding: 28px;
   display: flex;
   flex-direction: column;
-  transition: all 0.3s ease;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
 }
 
 .course-landing-card:hover {
@@ -1459,7 +1378,7 @@ html[data-theme="light"] .cert-preview-card {
 
 .course-cat-tag {
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--accent-violet);
@@ -1467,7 +1386,7 @@ html[data-theme="light"] .cert-preview-card {
 
 .course-badge-pill {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   background: rgba(242, 184, 75, 0.15);
   color: var(--accent-lumen);
   padding: 2px 8px;
@@ -1580,7 +1499,7 @@ html[data-theme="light"] .cert-preview-card {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 13px;
 }
 
@@ -1702,7 +1621,7 @@ html[data-theme="light"] .cta-banner-card {
 .cta-eyebrow {
   display: inline-block;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--accent-lumen);
@@ -1712,7 +1631,7 @@ html[data-theme="light"] .cta-banner-card {
 .cta-title {
   font-family: var(--font-display);
   font-size: clamp(32px, 4.5vw, 48px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
   margin: 0 0 16px;
   color: var(--text-primary);
@@ -1743,7 +1662,7 @@ html[data-theme="light"] .cta-banner-card {
   max-height: 50px !important;
   padding: 0 28px !important;
   font-size: 15px !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   line-height: 1 !important;
   border-radius: 12px !important;
   margin: 0 !important;
@@ -1801,7 +1720,7 @@ html[data-theme="light"] .cta-banner-card {
 .footer-links-col h4 {
   font-family: var(--font-ui);
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-primary);
@@ -1853,7 +1772,7 @@ html[data-theme="light"] .cta-banner-card {
   font-size: 12px;
   cursor: pointer;
   font-family: var(--font-ui);
-  transition: all 0.2s ease;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
 }
 
 .theme-toggle-inline:hover {
@@ -2034,7 +1953,7 @@ html[data-theme="light"] .nav-actions .btn-solid {
   color: #ffffff !important;
   border: 1px solid #d97706 !important;
   box-shadow: 0 4px 16px rgba(217, 119, 6, 0.28) !important;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 html[data-theme="light"] .btn-solid:hover,
